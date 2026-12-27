@@ -1,11 +1,11 @@
-# AutoML for Unfamiliar Tabular Data
+# QuantForge — AutoML for Unfamiliar Tabular Data
 
-[![CI](https://github.com/DimitriAntypas/unknown-dataset-hackathon/actions/workflows/ci.yml/badge.svg)](https://github.com/DimitriAntypas/unknown-dataset-hackathon/actions/workflows/ci.yml)
+[![CI](https://github.com/DimitriAntypas/QuantForge/actions/workflows/ci.yml/badge.svg)](https://github.com/DimitriAntypas/QuantForge/actions/workflows/ci.yml)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)](requirements.txt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DimitriAntypas/unknown-dataset-hackathon/blob/main/Unknown_Dataset_Hackathon.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DimitriAntypas/QuantForge/blob/main/Unknown_Dataset_Hackathon.ipynb)
 
-A runtime-aware automated machine learning engine for previously unseen tabular datasets. It detects data-quality issues, builds task-specific preprocessing, compares candidate models using cross-validation, and returns predictions and a structured data profile.
+**QuantForge** is a runtime-aware automated machine learning engine for previously unseen tabular datasets. It detects data-quality issues, builds task-specific preprocessing, compares candidate models using cross-validation, and returns predictions and a structured data profile.
 
 Originally developed for an **Introduction to Machine Learning academic hackathon**, the system supports classification, regression and clustering in a single interface under a 60-second-per-dataset contest constraint. The post-hackathon portfolio evaluation adds fixed-model baselines and a time-ordered simulated credit-risk study.
 
@@ -76,8 +76,8 @@ Internal CV scores are model-selection diagnostics, not independent test results
 Use Python 3.12. Install the pinned dependencies in a fresh virtual environment:
 
 ```bash
-git clone https://github.com/DimitriAntypas/unknown-dataset-hackathon.git
-cd unknown-dataset-hackathon
+git clone https://github.com/DimitriAntypas/QuantForge.git
+cd QuantForge
 python -m venv .venv
 source .venv/bin/activate  # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
@@ -142,6 +142,6 @@ The [CI workflow](.github/workflows/ci.yml) runs the tests and portfolio evaluat
 
 **Original academic project team:** Georgio Sleiman, Andrew Sleiman, Carla Doumit and Dimitri Antypas.
 
-This repository is maintained by Dimitri Antypas. The original solver, team attribution and academic validation have been preserved in the portfolio update. The [pre-portfolio repository snapshot](https://github.com/DimitriAntypas/unknown-dataset-hackathon/tree/6118ded88ccfdab810b86a19350ddb044de5b375) retains the original submission-oriented documentation and implementation.
+This repository is maintained by Dimitri Antypas. The original solver, team attribution and academic validation have been preserved in the portfolio update. The [pre-portfolio repository snapshot](https://github.com/DimitriAntypas/QuantForge/tree/6118ded88ccfdab810b86a19350ddb044de5b375) retains the original submission-oriented documentation and implementation.
 
 Released under the [MIT License](LICENSE).

@@ -1,6 +1,6 @@
-# Start here
+# Start here — QuantForge
 
-The [README](README.md) is the main project guide. For an interactive introduction, open the [self-contained Google Colab notebook](https://colab.research.google.com/github/DimitriAntypas/unknown-dataset-hackathon/blob/main/Unknown_Dataset_Hackathon.ipynb).
+The [README](README.md) is the main project guide. For an interactive introduction, open the [self-contained Google Colab notebook](https://colab.research.google.com/github/DimitriAntypas/QuantForge/blob/main/Unknown_Dataset_Hackathon.ipynb).
 
 ## Run locally
 
@@ -25,4 +25,4 @@ python -m pip install -r requirements-portfolio.txt
 python portfolio_benchmark.py --plots
 ```
 
-See [the full results](PORTFOLIO_RESULTS.md) and [dataset sources](DATASETS.md). The earlier submission instructions are retained in [repository history](https://github.com/DimitriAntypas/unknown-dataset-hackathon/tree/6118ded88ccfdab810b86a19350ddb044de5b375).
+See [the full results](PORTFOLIO_RESULTS.md) and [dataset sources](DATASETS.md). The earlier submission instructions are retained in [repository history](https://github.com/DimitriAntypas/QuantForge/tree/6118ded88ccfdab810b86a19350ddb044de5b375).

@@ -1,6 +1,6 @@
 # Original validation — 24 October 2026
 
-> Historical report. The post-hackathon portfolio refresh has a separate [benchmark report](PORTFOLIO_RESULTS.md), with fixed-model baselines and a simulated credit-risk case study. The pre-refresh project is preserved [at its original commit](https://github.com/DimitriAntypas/unknown-dataset-hackathon/tree/6118ded88ccfdab810b86a19350ddb044de5b375).
+> Historical report. The post-hackathon portfolio refresh has a separate [benchmark report](PORTFOLIO_RESULTS.md), with fixed-model baselines and a simulated credit-risk case study. The pre-refresh project is preserved [at its original commit](https://github.com/DimitriAntypas/QuantForge/tree/6118ded88ccfdab810b86a19350ddb044de5b375).
 
 Validated on 24 October 2026. All four defects found in the submission review are corrected in main.py and in the self-contained Colab notebook.
 
