@@ -1,45 +1,28 @@
 # Start here
 
-1. Extract the ZIP and open the folder containing `main.py` and `requirements.txt`.
-2. Install Python 3.12. In a terminal inside that folder run:
+The [README](README.md) is the main project guide. For an interactive introduction, open the [self-contained Google Colab notebook](https://colab.research.google.com/github/DimitriAntypas/unknown-dataset-hackathon/blob/main/Unknown_Dataset_Hackathon.ipynb).
 
-   ```bash
-   python -m venv .venv
-   ```
+## Run locally
 
-   Activate it on Windows PowerShell with `.venv\Scripts\Activate.ps1`,
-   or on macOS/Linux with `source .venv/bin/activate`.
-
-3. Install and check:
-
-   ```bash
-   pip install -r requirements.txt
-   python tests/test_pipeline.py
-   python tests/test_fixes.py
-   python tests/test_review_fixes.py
-   python make_synthetic.py
-   python evaluate.py
-   ```
-
-4. Upload or update the extracted project files in https://github.com/DimitriAntypas/unknown-dataset-hackathon.
-   Keep `main.py`, `supervisor.py`, `requirements.txt`, `README.md`, all three test files,
-   and the other included source files together. Include `.github/workflows/ci.yml`.
-   Make the repository public. Do not upload virtual environments, generated outputs,
-   credentials, or the downloaded Kaggle datasets.
-5. All four supplied team names are retained. Confirm an exception to the brief's three-student team size
-   before submitting, or update the names to match the approved team.
-6. At kickoff, use the professor's exact command, metadata and output specification.
-   Adapt this code if necessary and run the official checker on all nine official practice datasets.
-   The package currently assumes the command-line and CSV/profile formats documented in README.md.
-7. Submit https://github.com/DimitriAntypas/unknown-dataset-hackathon according to the professor's deadline instructions.
-
-No website is required. The existing GitHub instructions PDF is a general guide;
-this file and README.md describe the revised package, including its new supervisor module.
-
-The supplied public datasets are optional additional tests. Extract their CSVs and run:
+Use Python 3.12 and a fresh virtual environment:
 
 ```bash
-python validate_real.py --data-dir /path/to/csv-folder
+python -m venv .venv
+# macOS/Linux:
+source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python make_synthetic.py
+python main.py --train synth/bc_train.csv --test synth/bc_test.csv --target target --task classification --id-col row_id --out-dir out/demo
 ```
 
-The program does not download data or contact online services when it runs.
+Inspect `out/demo/predictions.csv` and `out/demo/profile.json`.
+
+## Reproduce the portfolio evaluation
+
+```bash
+python -m pip install -r requirements-portfolio.txt
+python portfolio_benchmark.py --plots
+```
+
+See [the full results](PORTFOLIO_RESULTS.md) and [dataset sources](DATASETS.md). The earlier submission instructions are retained in [repository history](https://github.com/DimitriAntypas/unknown-dataset-hackathon/tree/6118ded88ccfdab810b86a19350ddb044de5b375).

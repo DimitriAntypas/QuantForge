@@ -1,0 +1,303 @@
+{
+  "scope": "Post-hackathon portfolio evaluation; not official competition results.",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "threads": 1
+  },
+  "protocol": {
+    "benchmark": "Original seeded make_synthetic.py generator and holdout splits.",
+    "baselines": "Fixed logistic regression, ridge regression and K-means; median/mode imputation, standardization, one-hot encoding; no tuning on test scores.",
+    "classification_primary": "macro_f1",
+    "regression_primary": "r2",
+    "clustering_primary": "ari",
+    "timing": "Wall time of engine CLI, excluding data generation and baseline fitting."
+  },
+  "benchmarks": [
+    {
+      "dataset": "bc",
+      "label": "Breast cancer",
+      "task": "classification",
+      "training_rows": 341,
+      "evaluated_rows": 228,
+      "baseline": "Logistic regression",
+      "baseline_metrics": {
+        "accuracy": 0.956140350877193,
+        "balanced_accuracy": 0.949512987012987,
+        "macro_f1": 0.9533245987553227
+      },
+      "engine_metrics": {
+        "accuracy": 0.9517543859649122,
+        "balanced_accuracy": 0.9459415584415585,
+        "macro_f1": 0.948773463510284
+      },
+      "engine_wall_seconds": 6.599,
+      "supervisor_timeout": false,
+      "chosen_models": {
+        "logreg": 0.5,
+        "hgb_small": 0.5
+      }
+    },
+    {
+      "dataset": "wine",
+      "label": "Wine",
+      "task": "classification",
+      "training_rows": 106,
+      "evaluated_rows": 72,
+      "baseline": "Logistic regression",
+      "baseline_metrics": {
+        "accuracy": 0.9583333333333334,
+        "balanced_accuracy": 0.9581939799331103,
+        "macro_f1": 0.9573529411764706
+      },
+      "engine_metrics": {
+        "accuracy": 0.9444444444444444,
+        "balanced_accuracy": 0.9437012263099219,
+        "macro_f1": 0.9432019492965239
+      },
+      "engine_wall_seconds": 5.557,
+      "supervisor_timeout": false,
+      "chosen_models": {
+        "logreg": 1.0
+      }
+    },
+    {
+      "dataset": "imb",
+      "label": "Imbalanced",
+      "task": "classification",
+      "training_rows": 1800,
+      "evaluated_rows": 1200,
+      "baseline": "Logistic regression",
+      "baseline_metrics": {
+        "accuracy": 0.9333333333333333,
+        "balanced_accuracy": 0.721449024914488,
+        "macro_f1": 0.7798144937109515
+      },
+      "engine_metrics": {
+        "accuracy": 0.94,
+        "balanced_accuracy": 0.8457572533365705,
+        "macro_f1": 0.8457572533365705
+      },
+      "engine_wall_seconds": 9.208,
+      "supervisor_timeout": false,
+      "chosen_models": {
+        "hgb_small": 1.0
+      }
+    },
+    {
+      "dataset": "moons",
+      "label": "Two moons",
+      "task": "classification",
+      "training_rows": 900,
+      "evaluated_rows": 600,
+      "baseline": "Logistic regression",
+      "baseline_metrics": {
+        "accuracy": 0.8916666666666667,
+        "balanced_accuracy": 0.8916058272493916,
+        "macro_f1": 0.8916422861810573
+      },
+      "engine_metrics": {
+        "accuracy": 0.9233333333333333,
+        "balanced_accuracy": 0.9231923192319231,
+        "macro_f1": 0.9232915698546986
+      },
+      "engine_wall_seconds": 6.293,
+      "supervisor_timeout": false,
+      "chosen_models": {
+        "hgb_small": 0.667,
+        "hgb": 0.333
+      }
+    },
+    {
+      "dataset": "diab",
+      "label": "Diabetes",
+      "task": "regression",
+      "training_rows": 265,
+      "evaluated_rows": 177,
+      "baseline": "Ridge regression",
+      "baseline_metrics": {
+        "r2": 0.44987657724288566,
+        "rmse": 55.43422912332621
+      },
+      "engine_metrics": {
+        "r2": 0.49227895325879134,
+        "rmse": 53.255017005838255
+      },
+      "engine_wall_seconds": 7.413,
+      "supervisor_timeout": false,
+      "chosen_models": {
+        "ridge": 0.5,
+        "hgb": 0.25,
+        "rf": 0.25
+      }
+    },
+    {
+      "dataset": "fried",
+      "label": "Friedman",
+      "task": "regression",
+      "training_rows": 1500,
+      "evaluated_rows": 1000,
+      "baseline": "Ridge regression",
+      "baseline_metrics": {
+        "r2": 0.709255793231607,
+        "rmse": 2.615381648157343
+      },
+      "engine_metrics": {
+        "r2": 0.8978035921298735,
+        "rmse": 1.550591334252974
+      },
+      "engine_wall_seconds": 21.209,
+      "supervisor_timeout": false,
+      "chosen_models": {
+        "hgb_small": 1.0
+      }
+    },
+    {
+      "dataset": "bike",
+      "label": "Simulated bike demand",
+      "task": "regression",
+      "training_rows": 1800,
+      "evaluated_rows": 1200,
+      "baseline": "Ridge regression",
+      "baseline_metrics": {
+        "r2": 0.5547321463407311,
+        "rmse": 3.37681340201801
+      },
+      "engine_metrics": {
+        "r2": 0.9579352262227842,
+        "rmse": 1.0379003789968024
+      },
+      "engine_wall_seconds": 15.328,
+      "supervisor_timeout": false,
+      "chosen_models": {
+        "hgb_small": 0.4,
+        "hgb_log": 0.4,
+        "et": 0.2
+      }
+    },
+    {
+      "dataset": "iris",
+      "label": "Iris",
+      "task": "clustering",
+      "training_rows": 150,
+      "evaluated_rows": 150,
+      "baseline": "K-means",
+      "baseline_metrics": {
+        "ari": 0.5806070412667179
+      },
+      "engine_metrics": {
+        "ari": 0.8856970310281228
+      },
+      "engine_wall_seconds": 2.649,
+      "supervisor_timeout": false,
+      "chosen_models": {
+        "kmeans/num_sel": 1.0
+      }
+    },
+    {
+      "dataset": "blobs",
+      "label": "Blobs (4)",
+      "task": "clustering",
+      "training_rows": 900,
+      "evaluated_rows": 900,
+      "baseline": "K-means",
+      "baseline_metrics": {
+        "ari": 0.9882141681363904
+      },
+      "engine_metrics": {
+        "ari": 0.9970337326409948
+      },
+      "engine_wall_seconds": 2.901,
+      "supervisor_timeout": false,
+      "chosen_models": {
+        "ward/num_sel": 1.0
+      }
+    },
+    {
+      "dataset": "moons_c",
+      "label": "Two moons",
+      "task": "clustering",
+      "training_rows": 800,
+      "evaluated_rows": 800,
+      "baseline": "K-means",
+      "baseline_metrics": {
+        "ari": 0.5847054399972732
+      },
+      "engine_metrics": {
+        "ari": 0.49639476862220944
+      },
+      "engine_wall_seconds": 1.887,
+      "supervisor_timeout": false,
+      "chosen_models": {
+        "gmm_full/num": 1.0
+      }
+    },
+    {
+      "dataset": "blobs5",
+      "label": "Blobs (5)",
+      "task": "clustering",
+      "training_rows": 1200,
+      "evaluated_rows": 1200,
+      "baseline": "K-means",
+      "baseline_metrics": {
+        "ari": 1.0
+      },
+      "engine_metrics": {
+        "ari": 1.0
+      },
+      "engine_wall_seconds": 3.1,
+      "supervisor_timeout": false,
+      "chosen_models": {
+        "gmm_spherical/num_sel": 1.0
+      }
+    }
+  ],
+  "credit_risk": {
+    "scope": "Educational simulation only; not real applicant data or a validated lending model.",
+    "seed": 42,
+    "rows": 4800,
+    "training_rows": 3600,
+    "holdout_rows": 1200,
+    "train_cohorts": "0\u201317",
+    "holdout_cohorts": "18\u201323",
+    "training_default_rate": 0.14,
+    "holdout_default_rate": 0.23833333333333334,
+    "baseline": "Logistic regression (fixed parameters)",
+    "baseline_metrics": {
+      "accuracy": 0.765,
+      "balanced_accuracy": 0.5166026533641414,
+      "macro_f1": 0.4718804427215012,
+      "roc_auc": 0.7344417070894096,
+      "average_precision": 0.4533065767514049,
+      "brier_score": 0.17069950483515045,
+      "log_loss": 0.5248799231089925
+    },
+    "engine_metrics": {
+      "accuracy": 0.7766666666666666,
+      "balanced_accuracy": 0.6383758473474009,
+      "macro_f1": 0.6521272591175974,
+      "roc_auc": 0.7344895257914951,
+      "average_precision": 0.4740006339112641,
+      "brier_score": 0.16897611087901082,
+      "log_loss": 0.5210791470155993
+    },
+    "engine_wall_seconds": 7.236,
+    "supervisor_timeout": false,
+    "chosen_models": {
+      "hgb_small": 0.625,
+      "logreg": 0.25,
+      "rf": 0.125
+    },
+    "assumptions": [
+      "No access to holdout labels during fitting or tuning.",
+      "No cohort index, outcome or row ID supplied as a predictor.",
+      "Preprocessing fitted on training features only.",
+      "Synthetic nonlinear default process with later-cohort shift.",
+      "Engine uses ordinary internal cross-validation on earlier cohorts; no claim of a calibrated or deployable risk model."
+    ]
+  }
+}

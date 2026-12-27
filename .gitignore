@@ -5,3 +5,8 @@ out/
 synth/
 .venv/
 .DS_Store
+data/
+.env
+.ipynb_checkpoints/
+ci_portfolio_results.json
+out_public_examples.json
