@@ -1,5 +1,5 @@
 name: ci
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -8,6 +8,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
       - run: pip install -r requirements.txt pytest==9.1.1
-      - run: python -m pytest -q
-      - run: python make_synthetic.py && python evaluate.py
+      - name: Run correctness and robustness tests
+        run: python -m pytest -q
+      - name: Reproduce benchmark and simulated credit-risk evaluation
+        run: python portfolio_benchmark.py --report ci_portfolio_results.json
+      - name: Upload machine-readable evaluation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-evaluation
+          path: ci_portfolio_results.json
